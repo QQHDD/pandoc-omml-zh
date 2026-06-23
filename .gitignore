@@ -1,0 +1,21 @@
+﻿# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated
+*.docx
+*.pdf
+demo_output.docx
+temp/
+
+# IDE
+.vscode/
+.idea/
+*.swp
