@@ -1,9 +1,9 @@
-﻿"""generate_patent_pandoc.py — Full pipeline: markdown + LaTeX → pandoc --mathml → Chinese-formatted DOCX
+﻿"""generate.py — Full pipeline: markdown + LaTeX → pandoc --mathml → Chinese-formatted DOCX
 
 Usage:
-  python generate_patent_pandoc.py                          # Use built-in patent template
-  python generate_patent_pandoc.py mydoc.md                 # Custom markdown
-  python generate_patent_pandoc.py mydoc.md mydoc.docx      # Custom input & output
+  python generate.py                          # Use built-in demo template
+  python generate.py mydoc.md                 # Custom markdown
+  python generate.py mydoc.md mydoc.docx      # Custom input & output
 """
 
 import os, sys, subprocess, tempfile, shutil
@@ -29,10 +29,10 @@ try:
 except Exception:
     PANDOC = "pandoc"
 
-FIX_SCRIPT = os.path.join(os.path.dirname(__file__), "fix_patent_format.py")
+FIX_SCRIPT = os.path.join(os.path.dirname(__file__), "fix_format.py")
 
-# Built-in patent template
-BUILTIN_TEMPLATE = r"""---
+# Built-in demo template
+DEMO_TEMPLATE = r"""---
 title: "发明专利-一种基于施工界面熵的方法"
 ---
 
@@ -101,7 +101,7 @@ def generate(input_path=None, output_path=None):
     """Generate a Chinese-formatted DOCX from markdown + LaTeX.
     
     Args:
-        input_path: Path to markdown file, or None for built-in patent template
+        input_path: Path to markdown file, or None for built-in demo template
         output_path: Output DOCX path, or None for auto-naming
     
     Returns:
@@ -120,11 +120,11 @@ def generate(input_path=None, output_path=None):
     else:
         # Use built-in template
         with open(tmp_md, "w", encoding="utf-8") as f:
-            f.write(BUILTIN_TEMPLATE)
-        print("Using built-in patent template")
+            f.write(DEMO_TEMPLATE)
+        print("Using built-in demo template")
     
     if not output_path:
-        input_name = os.path.splitext(os.path.basename(input_path or "patent"))[0]
+        input_name = os.path.splitext(os.path.basename(input_path or "document"))[0]
         output_path = f"{input_name}_formatted.docx"
     
     # Run pandoc

@@ -2,7 +2,7 @@
   "id": "pandoc-omml-zh",
   "name": "pandoc-omml-zh",
   "version": "1.0.0",
-  "description": "LaTeX math ➜ Word native OMML. One-command pipeline for Chinese patent/report/thesis with formulas.",
+  "description": "LaTeX math ➜ Word native OMML. One-command pipeline for Chinese documents with formulas.",
   "author": "",
   "skills": [
     {

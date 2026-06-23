@@ -1,9 +1,9 @@
-﻿"""fix_patent_format.py — Post-process pandoc DOCX for Chinese document formatting
+﻿"""fix_format.py — Post-process pandoc DOCX for Chinese document formatting
 
 Usage:
-  python fix_patent_format.py input.docx                     # in-place
-  python fix_patent_format.py input.docx output.docx         # copy
-  python fix_patent_format.py input.docx output.docx --config custom_config.json
+  python fix_format.py input.docx                     # in-place
+  python fix_format.py input.docx output.docx         # copy
+  python fix_format.py input.docx output.docx --config custom_config.json
 
 What it does:
   - Sets Chinese fonts (宋体 body, 黑体 title, 楷体 headings, Times New Roman for math)
@@ -12,13 +12,13 @@ What it does:
   - Registers Chinese fonts in the font table
   - Preserves all OMML formulas from pandoc --mathml
 
-Works with ANY pandoc --mathml generated DOCX, not just patents.
+Works with ANY pandoc --mathml generated DOCX, 
 """
 
 import zipfile, os, sys, json, tempfile
 from lxml import etree
 
-# Default style configuration for Chinese patents
+# Default style configuration
 DEFAULT_STYLES = {
     "Normal":         {"ea": "宋体", "as": "Times New Roman", "sz": 24, "b": False},
     "BodyText":       {"ea": "宋体", "as": "Times New Roman", "sz": 24, "b": False},
@@ -58,7 +58,7 @@ def w(tag):
 def r(tag):
     return "{%s}%s" % (_ns("r"), tag)
 
-def fix_patent_format(input_path, output_path, styles=None, page=None, font_names=None):
+def fix_docx_format(input_path, output_path, styles=None, page=None, font_names=None):
     """Post-process a pandoc --mathml generated DOCX.
     
     Args:
@@ -230,7 +230,7 @@ def main():
         print(f"Error: {input_path} not found")
         sys.exit(1)
     
-    sz = fix_patent_format(input_path, output_path, styles, page, font_names)
+    sz = fix_docx_format(input_path, output_path, styles, page, font_names)
     print(f"Fixed: {sz} bytes -> {output_path}")
 
 

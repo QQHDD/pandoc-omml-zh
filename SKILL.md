@@ -1,66 +1,35 @@
 ﻿---
 name: pandoc-omml-zh
 description: >-
-  Write Word documents with LaTeX math formulas, convert to native Word OMML.
-  Supports Chinese patent formatting (宋体/黑体/楷体, A4, page numbers).
-  One-command pipeline: markdown + LaTeX → pandoc --mathml → Chinese-formatted DOCX.
+  Fix AI-generated document formulas in Word. LaTeX -> native OMML.
+  pandoc --mathml converts LaTeX formulas to editable Word formula objects.
+  No more garbled formulas, no MathType, no screenshots.
 ---
 
-# pandoc-omml-zh Skill
+# pandoc-omml-zh
 
-## Prerequisites
-
-- **Pandoc 3.x** must be installed and on PATH, or configured via `PANDOC_PATH` env var
-- **Python 3.8+** with `lxml`
-- Chinese fonts (宋体, 黑体, 楷体) — pre-installed on Chinese Windows
-
-## Installation
-
-```bash
-pip install lxml
-```
-
-Set pandoc path if not on PATH:
-
-```powershell
-# PowerShell
-$env:PANDOC_PATH = "C:\path\to\pandoc.exe"
-
-# Or permanently:
-[System.Environment]::SetEnvironmentVariable("PANDOC_PATH", "C:\path\to\pandoc.exe", "User")
-```
+AI generates markdown with LaTeX. Word doesn't understand LaTeX.
+This tool bridges the gap: **pandoc --mathml** converts LaTeX math to
+native Word OMML formula objects.
 
 ## Usage
 
-### Quick: Markdown → Word with formulas
-
 ```bash
 pandoc input.md -o output.docx --mathml
-python fix_patent_format.py output.docx output_final.docx
+python scripts/fix_format.py output.docx output_final.docx
+python scripts/validate_docx.py output.docx
 ```
 
-### Full: Generate Chinese patent document
+## Core Scripts
 
-```bash
-python generate_patent_pandoc.py my_patent.docx
-```
-
-### Validate output
-
-```bash
-python validate_docx.py output.docx
-```
-
-## Scripts
-
-| Script | Purpose |
-|--------|---------|
-| `scripts/fix_patent_format.py` | Post-process pandoc DOCX: Chinese fonts, A4, margins, PAGE footer |
-| `scripts/generate_patent_pandoc.py` | Full pipeline: built-in patent template → pandoc → post-process |
-| `scripts/validate_docx.py` | Validate: OMML formulas, fonts, page setup, footer, ZIP integrity |
+| Script | What it does |
+|--------|-------------|
+| `scripts/fix_format.py` | Apply Chinese fonts, A4 page, footer to pandoc output |
+| `scripts/generate.py` | One-command pipeline with built-in template |
+| `scripts/validate_docx.py` | Check formula count, page setup, fonts, footer |
 
 ## How It Works
 
-`pandoc --mathml` converts LaTeX math to MathML, embedded in DOCX as native OMML
-(Office Math Markup Language). The fix script modifies the DOCX ZIP at the XML level
-to apply Chinese formatting standards.
+`pandoc --mathml` converts LaTeX to MathML. Word reads MathML and renders
+it as native OMML (Office Math Markup Language) — editable, searchable,
+resolution-independent.
