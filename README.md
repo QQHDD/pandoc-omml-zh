@@ -54,12 +54,10 @@ pandoc report.md -o report.docx --mathml
 
 打开 `report.docx`，所有公式都是 Word 里可以双击编辑的——不是截图、不是 MathType、不乱码。
 
-### 更多例子
+### 更多
 
 ```bash
 # 用内置模板测试
-# 用内置模板测试（含中文格式演示）
-`ash
 python scripts/generate.py
 
 # 中文格式修复（字体、页边距、页脚）
@@ -87,11 +85,11 @@ pandoc 不做公式截图或嵌入图片，它把 LaTeX 转成标准的 MathML�
 
 ```
 scripts/
-  fix_format.py       # 中文格式后处理
-  generate.py  # 一键生成（内置模板）
-  validate_docx.py           # DOCX 验证工具
+  fix_format.py       中文格式后处理
+  generate.py         一键生成（内置模板）
+  validate_docx.py    DOCX 验证工具
 examples/
-  公式示例模板.md         # 示例模板
+  公式示例模板.md     示例模板
 ```
 
 ## 依赖
