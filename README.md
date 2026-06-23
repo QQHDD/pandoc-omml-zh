@@ -1,149 +1,106 @@
-﻿<p align="center">
-  <h1>📄 pandoc-omml-zh</h1>
-  <p><strong>LaTeX ➜ Word OMML — Native Chinese Math Documents in One Command</strong></p>
-  <p>LaTeX 数学公式 → Word 原生 OMML，一行命令生成带公式的中文专利/论文/报告</p>
-</p>
+﻿# pandoc-omml-zh
 
-<p align="center">
-  <img src="https://img.shields.io/badge/python-3.8%2B-blue" alt="Python">
-  <img src="https://img.shields.io/badge/pandoc-3.x-important" alt="Pandoc">
-  <img src="https://img.shields.io/badge/license-MIT-green" alt="License">
-</p>
+把 LaTeX 数学公式变成 **Word 原生可编辑的公式**（OMML），不是图片，不是 MathType，不崩不乱码。
 
 ---
 
-## ✨ What & Why
+## 痛点
 
-Writing Word documents with mathematical formulas is painful:
+写技术文档、论文、专利，公式是绕不开的坑：
 
-- ❌ MathType — expensive, proprietary, ugly in modern Word
-- ❌ Built-in Equation Editor — manual point-and-click, slow
-- ❌ Copy from LaTeX — often produces uneditable images or garbled OMML
-- ❌ Screenshot — unsearchable, unscalable, unprofessional
+| 方式 | 问题 |
+|------|------|
+| 截图 | 不可编辑、不可搜索、缩放糊 |
+| MathType | 要钱、老掉牙、兼容性玄学 |
+| Word自带公式编辑器 | 手动点按、慢、复杂公式崩溃 |
+| LaTeX → 复制到Word | 经常变方框、变乱码 |
 
-**This project solves it:** Write markdown with LaTeX math → one pandoc command → native Word OMML formulas that are editable, searchable, and render perfectly.
+## 方案
 
-在 Word 里写公式，这是最优雅的方案：**Markdown + LaTeX 公式 → 一行命令 → Word 原生公式**。
+```
+Markdown + LaTeX公式  →  pandoc --mathml  →  Word原生OMML公式(.docx)
+```
 
-## 🔥 Demo
+pandoc 把 LaTeX 转成 MathML，Word 原生渲染为 OMML 公式对象——可双击编辑、可搜索、可缩放、不依赖任何插件。
 
-### Input (Markdown + LaTeX)
+## 快速开始
+
+### 安装
+
+```bash
+# Python + lxml
+pip install lxml
+
+# Pandoc 3.x
+# Windows: winget install JohnMacfarlane.Pandoc
+# macOS:   brew install pandoc
+# Linux:   apt install pandoc
+```
+
+### 写个文档
+
+建一个 `demo.md`：
+
 ```markdown
-## 归一化拓扑熵
+# 公式测试
 
-$$\hat{H}_{\text{road}} = -\sum_{i=1}^{N-1}\frac{d_i}{2E}\cdot\ln\frac{d_i}{2E}/\ln(N-1)$$
+熵的定义：
 
-其中 $\alpha + \beta + \gamma = 1$。
+$$H(X) = -\sum_{i=1}^{n} p(x_i) \ln p(x_i)$$
+
+归一化形式：
+
+$$\hat{H} = H / \ln(n)$$
+
+混合使用行内公式 $E = mc^2$ 和行间公式。
+
+正态分布：
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$$
 ```
 
-### Output (Word Native OMML)
-> (Word screenshot placeholder — open examples/ in Word to see real results)
-
-- ✅ Native Word formula object — editable, resizable
-- ✅ Chinese fonts (宋体/黑体/楷体) + Times New Roman
-- ✅ A4 page setup with margins
-- ✅ Footer page numbers
-- ✅ Patent-ready section formatting
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-1. **Python 3.8+** with `lxml`
-   ```bash
-   pip install lxml
-   ```
-
-2. **Pandoc 3.x** — [Download](https://pandoc.org/installing.html)
-   ```bash
-   # Verify:
-   pandoc --version
-   ```
-
-3. **(Windows only) Chinese fonts**: 宋体, 黑体, 楷体 (pre-installed on Chinese Windows)
-
-### Usage
+### 生成Word文档
 
 ```bash
-# Step 1: Write your document in markdown with LaTeX math
-echo "$$\hat{H} = -\sum p_i \ln p_i$$" > mydoc.md
-
-# Step 2: Convert to Word with native OMML formulas
-pandoc mydoc.md -o mydoc.docx --mathml
-
-# Step 3: (Optional) Apply Chinese patent formatting
-python fix_patent_format.py mydoc.docx mydoc_formatted.docx
+pandoc demo.md -o demo.docx --mathml
 ```
 
-### Full Pipeline (Chinese Patent)
+打开 `demo.docx`，所有公式都是 **Word原生可编辑的**。
+
+## 中文专利格式（附加）
+
+pandoc 只处理公式转 OMML，不处理字体、页边距、页脚。`fix_patent_format.py` 帮你补这个：
 
 ```bash
-# Generate a complete patent document from template
-python generate_patent_pandoc.py my_patent.docx
+python fix_patent_format.py demo.docx patent.docx
 ```
 
-## 📦 What's Included
+它做了什么：
+- 正文→宋体，标题→黑体，节标题→楷体，英文/数字→Times New Roman
+- 纸张→A4，边距→上下1英寸、左右1.25英寸
+- 页脚→居中页码
+- 字体表→注册宋体/黑体/楷体
 
-| File | Purpose |
-|------|---------|
-| `scripts/fix_patent_format.py` | Post-process pandoc output: Chinese fonts, page setup, footer, font table |
-| `scripts/generate_patent_pandoc.py` | Full pipeline: markdown → pandoc → post-process |
-| `scripts/validate_docx.py` | Validate DOCX: OMML count, fonts, page setup, footer |
-| `examples/patent_template.md` | Complete patent template with LaTeX formulas |
+## 验证
 
-## 🎯 Use Cases
-
-- **Chinese patent applications** — meets CNIPA formatting standards
-- **Engineering reports** — hydropower, civil, mining, geotechnical
-- **Academic papers** — Chinese journals requiring Word submission
-- **Thesis writing** — LaTeX workflow without sacrificing Word compatibility
-- **Textbooks** — math-heavy content in Chinese
-
-## 🧠 How It Works
-
-```mermaid
-flowchart LR
-    A[Markdown + LaTeX] --> B[pandoc --mathml]
-    B --> C[DOCX with OMML]
-    C --> D[fix_patent_format.py]
-    D --> E[Final: Chinese-formatted DOCX]
-    
-    B -.-> F[LaTeX → MathML → OMML]
-    F -.-> G[Native Word formula object]
+```bash
+python validate_docx.py patent.docx
+# 输出公式数量、A4、页脚等信息
 ```
 
-Pandoc's `--mathml` flag converts LaTeX math to MathML, then Word's OMML (Office Math Markup Language) renders it natively. The post-processing script fixes Chinese fonts, page layout, and footer — things pandoc doesn't handle out of the box.
+## 一键生成
 
-## 📋 Comparison
+```bash
+python generate_patent_pandoc.py       # 内置专利模板
+python generate_patent_pandoc.py my.md # 用自己的md
+```
 
-| Method | Editable | Searchable | Font Control | Free |
-|--------|----------|------------|--------------|------|
-| **pandoc-omml-zh** ✅ | ✅ | ✅ | ✅ Full Chinese | ✅ |
-| MathType | ✅ | ✅ | ⚠️ Limited | ❌ $$$
-| Word Equation Editor | ✅ | ✅ | ⚠️ Partial | ✅ |
-| LaTeX → PDF → Screenshot | ❌ | ❌ | ❌ | ✅ |
-| Copy LaTeX as OMML | ⚠️ Often broken | ✅ | ❌ | ✅ |
+## 依赖
 
-## 🛠️ Script Details
+- Python 3.8+，lxml
+- Pandoc 3.x（公式转OMML必需）
+- 中文字体：宋体、黑体、楷体（Windows中文版自带）
 
-### `fix_patent_format.py`
-Modifies the pandoc-generated DOCX at the ZIP/XML level:
-- **Styles**: 宋体 body, 黑体 title, 楷体 headings, Times New Roman for math/English
-- **Page**: A4 (210×297mm), margins 1in top/bottom, 1.25in left/right
-- **Footer**: Centered page number (PAGE field)
-- **Font table**: Registers 宋体/黑体/楷体 for compatibility
+## LICENSE
 
-### `generate_patent_pandoc.py`
-Full end-to-end pipeline with a built-in patent template.
-
-## 🤝 Contributing
-
-PRs welcome! Ideas:
-- Support more document types (report, thesis)
-- Add GUI or VS Code extension
-- Support custom style templates
-- Add batch processing
-
-## 📄 License
-
-MIT — free for personal, academic, and commercial use.
+MIT
